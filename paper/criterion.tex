@@ -1,0 +1,133 @@
+\newpage
+\section{The best fidelity under stabilizer operations}\label{sec:criterion}
+A protocol can choose its local operations after seeing $A$. To
+bound all such choices, we replace each local circuit by the array
+of its matrix entries. The size of this array depends only on the
+number of input qubits, even if the protocol uses many ancillas.
+
+Fix $k\ge0$, set $d=2k+1$ and work over $\F$. At each party take
+$V=\F^d$ with the first $2k$ coordinates in pairs and the final
+one for the output. Define
+\[
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix}^{\oplus k}\oplus[1],
+ \qquad [v,w]=v\trans Jw,\qquad \pi(v)=v_d=[v,v].
+\]
+Use $\pi$ also coordinatewise on $V^s$. For each party choose a
+subspace $E_i\le V$ and a symmetric bilinear form $C_i$ on $E_i$.
+Write $E=\bigoplus_i E_i$ and $C=\bigoplus_i C_i$. Define
+\begin{align}
+ M_A(x,z)&=C(x,z)+\sum_{i,j} A_{ij}[x_i,z_j],
+       \qquad x,z\in E, \label{eq:MA}\\
+ H_A&=\pi(\rad M_A),\quad
+ h_A=\dim H_A,\quad h_k(A)=\max_{(E_i,C_i)_i} h_A .\label{eq:max}
+\end{align}
+Here $\rad M_A$ consists of the vectors pairing to zero with all of
+$E$. Only the last quantity in \eqref{eq:max} maximizes over local data.
+
+\begin{theorem}\label{thm:criterion}
+Given $k$ copies of $\C_{T_A}$, the largest squared fidelity
+$\langle T_A|\rho|T_A\rangle$ attainable by stabilizer operations is
+\[
+ F_k(A)=2^{h_k(A)-s}.
+\]
+The bound holds conditional on any event of positive probability.
+One deterministic protocol attains it on every nonzero branch
+with a single simultaneous broadcast. In particular, exact recovery is possible
+if and only if $H_A=\F^s$ for some local data.
+\end{theorem}
+
+\paragraph{Why the form appears.}
+Apply Hadamards to the character registers, giving \eqref{eq:pair}
+by local Cliffords. A fixed pure branch has one local linear map
+from $2k$ qubits to one qubit at each party. Its entries jointly
+index the input pairs and output bit. If $z_i\in V$ collects these
+bits at party $i$, multiplying the input phases by the desired
+output sign gives
+\begin{equation}\label{eq:joint}
+ (-1)^{\sum_{i<j}A_{ij}[z_i,z_j]} .
+\end{equation}
+Each input pair contributes the two crossed products on an edge,
+and the output contributes the product of the final bits.
+The polarization of \eqref{eq:joint} contributes precisely the
+$A$-term of \eqref{eq:MA}. The local arrays will supply $C$.
+
+\paragraph{Computing the dimension.}
+Choose a basis for $E$ and write the form and projection as matrices
+in this basis. Rank-nullity gives
+\[
+ h_A=\dim\ker M_A-\dim(\ker M_A\cap\ker\pi)
+     =\operatorname{rank}\begin{pmatrix} M_A\\ \pi\end{pmatrix}
+      -\operatorname{rank} M_A .
+\]
+This evaluates a proposed choice by binary elimination.
+Maximizing over the local choices can be expensive.
+
+\newpage
+\subsection{Proof of Theorem~\ref{thm:criterion}}
+Refine the classical choices and measurements, including computational
+basis readings of any discarded registers. A mixture of stabilizer
+ancillas may likewise be refined to pure preparations. Fidelity with
+the pure target averages over these refinements, so an upper bound
+for each nonzero pure branch suffices.
+
+The entries of each local map form a stabilizer vector up to scale.
+Indeed, apply that party's fixed sequence to halves of local Bell
+pairs and condition on the prescribed results. Adding an ancilla
+takes the product of stabilizer groups. Cliffords conjugate the group. If some stabilizer anticommutes with a measured Pauli, keep the
+commuting half of the group and adjoin the measured Pauli with its
+observed sign. The new group fixes the branch and has the old order,
+so the branch is again a pure stabilizer state. If all
+stabilizers commute with the measurement, its result is fixed by the
+one-dimensional fixed space and the opposite result has zero weight. A measured computational bit may be
+removed by eliminating its signed $Z$ from the other generators.
+Thus the array has affine support with direction $E_i$ and, after
+translation, phase with polarization $(-1)^{C_i}$ for a symmetric
+binary form $C_i$, by Section~\ref{sec:labels} or
+\cite[Theorem 5]{dehaene}.
+
+\paragraph{Counting nonzero overlaps.}
+Translate the product support to $E$, writing $z=z^0+x$.
+Multiply the local phases by \eqref{eq:joint} and divide by their
+combined value at $x=0$. The result is a phase $Q$ with
+\[
+ Q(x+w)=Q(x)Q(w)(-1)^{M_A(x,w)}.
+\]
+The states $Z^\lambda T_A$, $\lambda\in\F^s$, form an orthonormal
+basis by character orthogonality. Up to a common normalization and
+the sign $(-1)^{\lambda\cdot\pi(z^0)}$, the branch coefficients
+in this basis are
+\begin{equation}\label{eq:Walsh}
+ S_\lambda=\sum_{x\in E}Q(x)(-1)^{\lambda\cdot\pi(x)} .
+\end{equation}
+Choose $\lambda_0$ with $S_{\lambda_0}\ne0$. Translating by any
+$r\in\rad M_A$ forces $Q(r)(-1)^{\lambda_0\cdot\pi(r)}=1$.
+Hence $S_\lambda$ vanishes unless $\lambda-\lambda_0\in H_A^\perp$.
+Conversely, if $\mu\in H_A^\perp$, the functional $\mu\cdot\pi$
+annihilates $\rad M_A$, so equals $M_A(w,\cdot)$ for some $w\in E$
+by symmetry and rank-nullity. Translation by $w$ gives
+$|S_{\lambda_0+\mu}|=|S_{\lambda_0}|$.
+The normalized branch therefore has exactly $2^{s-h_A}$ nonzero
+coefficients of equal modulus. Its squared fidelity is zero or
+$2^{h_A-s}$.
+
+\paragraph{Attaining the bound.}
+Choose maximizing data. In basis coordinates $u$ on $E_i$ with
+matrix $(c_{ab})$ for $C_i$, prepare the uniform local state on $E_i$
+with phase
+\[
+ \ii^{\sum_a c_{aa}u_a}(-1)^{\sum_{a<b}c_{ab}u_au_b}.
+\]
+The exponent of $\ii$ is an integer sum. The polarization is $(-1)^{C_i}$.
+Start in $\ket{0^d}$, apply Hadamards to the first $\dim E_i$ qubits,
+then the indicated phase gates and controlled signs. Encode by a
+binary basis change extending the chosen basis to $V$.
+Bell-measure each input against its matching coordinate in the local
+state, keeping the final qubit. Each Bell bra is proportional to
+$\sum_b(-1)^{vb}\langle b,b+u|$ for outcome bits $u,v$.
+It shifts indices and inserts a linear sign without conjugating
+the prepared amplitudes, preserving the directions and polarizations.
+Broadcast the results. On a basis of $\rad M_A$ solve
+$(-1)^{\lambda_0\cdot\pi(r)}=Q(r)$ by binary elimination with free
+bits zero. On each nonzero branch the solutions form precisely the
+nonvanishing coset above. Applying $Z^{\lambda_0}$ gives the claimed
+fidelity.\hfill$\square$

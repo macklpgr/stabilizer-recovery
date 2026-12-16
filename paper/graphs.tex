@@ -1,0 +1,136 @@
+\newpage
+\section{When the graph is known}\label{sec:graphs}
+Let $A$ be the binary adjacency matrix of a simple graph on $s$
+labelled vertices. There is one party per vertex. The graph state
+and its code are
+\[
+ T_A=2^{-s/2}\sum_{x\in\F^s}(-1)^{\sum_{i<j}A_{ij}x_ix_j}\ket x,
+ \qquad
+ \C_{T_A}=2^{-s/2}\sum_{x\in\F^s}\ket{x,Ax}.
+\]
+Indeed the polarization of the graph sign is $(-1)^{u\trans Av}$.
+We identify characters with binary vectors using the dot product.
+
+In $G(s,1/2)$ each edge is present independently with probability $1/2$.
+The protocol may depend on $A$ throughout. This matters even for three
+vertices \cite[\S5]{wires}. The empty graph and triangle have orthogonal
+graph states, by summing the signs over the eight strings. Their codes
+have inner product $1/4$ since the triangle matrix has a kernel of size
+two. At every finite power the inputs remain nonorthogonal. A single
+deterministic channel converting both would distinguish them perfectly.
+
+\paragraph{Stabilizer operations.}
+We allow finite circuits of joint local Cliffords, local pure
+stabilizer ancillas, Pauli measurements and discards. We allow
+classical randomness and communication, with later choices depending
+on earlier results. There are no shared ancillas. Postselection may condition on any positive-probability
+event in a protocol with finite output records. For exact recovery
+a single successful branch suffices. Let $\cstab(A)$ be the minimum number of code copies
+for a single output with postselection. Theorem~\ref{thm:criterion}
+will show that this is also the deterministic minimum.
+
+\begin{theorem}\label{thm:graph}
+For large $s$ and $A$ drawn from $G(s,1/2)$, with probability $1-2^{-\Omega(\sqrt s)}$,
+\[
+ \sqrt{\frac{s}{4\lceil\sqrt{s}\rceil}}-1
+ <\cstab(A)\le \sqrt{s/2}+O(1).
+\]
+The upper bound uses a partition into classes with one copy per class.
+For the representation of internal edges in \eqref{eq:cliques} below,
+even a partition chosen after seeing $A$ requires at least
+$\sqrt{s/2}-O(\log s)$ classes with the same probability guarantee.
+\end{theorem}
+
+\noindent
+Here and below the probability is over the graph. Whenever the
+construction applies, its quantum success probability is one.
+The lower bounds do not apply to unrestricted LOCC.
+We also implement the $O(s/\log s)$ restriction of \cite[\S6]{wires}
+deterministically for every supplied graph.
+
+\paragraph{One copy per class.}
+Fix an ordered partition. In the copy for $S$, read all first-register
+bits outside $S$ in the computational basis. Broadcast them and subtract
+their known contributions from the second registers.
+Across all copies the surviving first bits $x_i$ are uniform in
+superposition and party $r$ holds one parity for every class,
+\[
+ y_r^S=\sum_{i\in S} A_{ri}x_i\quad\text{in }\F.
+\]
+To insert each cross-class edge exactly once, party $r$ applies
+the controlled sign $(-1)^{x_r y_r^S}$ for each class $S$ earlier
+than its own. It remains to supply the internal edges. Related procedures join two-colourable
+subgraphs in entanglement purification \cite[\S V]{purify}.
+
+\newpage
+\begingroup\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\parskip}{0pt}
+\subsection{Internal edges from neighbourhoods}
+For each $r\notin S$ the neighbours of $r$ in $S$ specify a clique.
+Use its incidence vector as in \cite[Lemma 10]{clique}.
+We require coefficients $\lambda_r^S\in\F$ with
+\begin{equation}\label{eq:cliques}
+ (A_{ij})_{i<j,\ i,j\in S}
+   =\sum_{r\notin S}\lambda_r^S
+          (A_{ri}A_{rj})_{i<j,\ i,j\in S}.
+\end{equation}
+If $\lambda_r^S=1$, party $r$ applies $\ii^{y_r^S}$. For the
+integer sum $m=\sum_{i\in S} A_{ri}x_i$ we have
+\[
+ \ii^{\,m\bmod 2}=\ii^m(-1)^{\binom m2}.
+\]
+Single-qubit phases at the neighbours cancel $\ii^m$. The remaining
+sign supplies exactly the clique edges. Finally measure all parity
+qubits in the $X$ basis. The resulting signs are linear in $x$ and
+are cancelled locally after broadcasting the outcomes.
+Only Clifford operations and Pauli measurements were used.
+
+\paragraph{Arbitrary graphs.}
+Ramsey's bound gives cliques or independent sets of size $\Omega(\log s)$
+until fewer than $\sqrt s$ vertices remain. Take those singly.
+Only cliques need signs. A member $r$ adds $x_r$ into $y_r^S$, applies
+$\ii$ on parity one and undoes the addition. Each $i\in S$ applies
+$\ii^{-x_i}$. This gives all clique edges by the same identity.
+Erase parities as above. This inside witness bypasses \eqref{eq:cliques}.
+
+\paragraph{Typical class size.}
+For large $s$, set $t=\lfloor\sqrt{2s}\rfloor-1$.
+Fix $b=\lceil s/t\rceil$ classes of size at most $t$ independently
+of the graph. For any one class $S$, the $s-|S|$ outside rows
+$(A_{ri})_{i\in S}$ are independent and uniform. If the clique
+vectors fail to span, a nonzero binary polynomial
+$f(x)=\sum_{i<j}h_{ij}x_ix_j$ vanishes on all outside rows.
+
+Write $M$ for the symmetric zero-diagonal matrix of coefficients
+and $\rho$ for its rank. For uniform $x$, $\Pr(f(x)=0)\le3/4$,
+by fixing all but the two bits of one mixed term. At high rank we
+use the quadratic bias estimate of \cite[Lemma 3.2]{walk}. For
+independent uniform $x,h$, orthogonality gives
+\[
+ \big(\mathbb E_x(-1)^{f(x)}\big)^2
+ =\mathbb E_{x,h}(-1)^{f(h)+x\trans Mh}
+ =\mathbb E_h(-1)^{f(h)}\mathbf1_{\{Mh=0\}}\le 2^{-\rho}.
+\]
+Put $R=\lceil4\log_2 s\rceil$. At most $2^{2tR}$ matrices have
+rank at most $R$, by factoring through $\F^R$. Each determines $f$.
+For larger ranks $\Pr(f=0)\le(1+s^{-2})/2$. Both bounds increase with class size.
+Summing over polynomials and classes bounds failure by
+\[
+ b\left(2^{2tR}(3/4)^{s-t}+2^{\binom t2-s+t}e^{1/s}\right)
+ =2^{-\Omega(\sqrt s)},
+\]
+since $tR=o(s)$ and $t(t+1)/2\le s-\sqrt{2s}/2$.
+Binary elimination finds the coefficients, proving the upper bound.
+
+\paragraph{Limit of \eqref{eq:cliques}.}
+The property passes to subsets by restricting the same witnesses.
+For fixed $S$ of size $u$, condition on its edges to the complement.
+The span has size at most $2^{s-u}$ and the internal edge vector is
+still uniform. For $u=\lceil\sqrt{2s}+2\log_2s\rceil$ the chance
+that any such $S$ works is at most
+\[
+ \binom su 2^{s-u-\binom u2}
+ \le 2^{u\log_2s+s-u(u+1)/2}=2^{-\Omega(\sqrt s\log s)}.
+\]
+Otherwise all classes have size at most $u-1$. The number of classes
+must then be at least $s/(u-1)=\sqrt{s/2}-O(\log s)$.
+\endgroup

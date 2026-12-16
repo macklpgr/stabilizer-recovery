@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{charcoal}{HTML}{232323}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Deterministic recovery of a stabilizer state from its label code},
+ pdfauthor={Mack Grenfell},pdfsubject={Exact local conversion and copy bounds for graph states},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Deterministic recovery from stabilizer labels}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\color{slate}\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\C}{\mathsf C}
+
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\loc}{\xrightarrow{\mathrm{LOCC}}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cstab}{c_{\mathrm{stab}}}
+\linespread{1.075}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\begingroup
+\setlength{\parindent}{0pt}
+{\fontsize{22}{25}\selectfont\bfseries\color{charcoal} Deterministic recovery of a stabilizer\\state from its label code\par}
+\vspace{7pt}
+{\rmfamily Mack Grenfell\hfill{\color{slate}\small 16 December 2026}\par}
+\endgroup\vspace{12pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+The label code of a stabilizer state is the uniform superposition of
+its Pauli labels with scalar phases erased. We give a deterministic
+protocol for recovering a specified state on $s\ge2$ parties over
+finite abelian groups. From $k\ge\lfloor s/2\rfloor$ code copies it
+produces $2k-s+2$ outputs by local operations and classical communication (LOCC),
+matching the count previously obtained for tensor restriction.
+For a known qubit graph state we determine the optimal squared fidelity
+under stabilizer operations by a binary rank condition.
+For $G(s,1/2)$, with high probability, $\sqrt{s/2}+O(1)$ code copies
+suffice for exact recovery, while $o(s^{1/4})$ copies give squared
+fidelity at most $2^{-s+o(s)}$ even with postselection.\par\endgroup
+
+\section{How many copies suffice?}
+Let $T$ be a pure stabilizer state on $s$ parties. Party $i$ has
+a basis indexed by a finite abelian group $G_i$. Write
+$G=\prod_i G_i$. A Pauli operator sends $\ket b$ to
+$\lambda\chi(b)\ket{a+b}$, with $\chi$ a character of $G$ and
+$|\lambda|=1$. Its label is $(a,\chi)$. If $L_T$ is the group of
+labels of the stabilizers fixing $T$, the parties start with copies of
+\[
+ \C_T=\frac{1}{\sqrt{|G|}}\sum_{(a,\chi)\in L_T}\ket{a,\chi}.
+\]
+Each party holds its own shift and character in every copy.
+The parties know $T$ and have no other shared entanglement.
+Local ancillas and arbitrary local unitaries are allowed. In particular,
+the diagonal corrections below need not be Clifford gates.
+
+\begin{theorem}\label{thm:main}
+For $s\ge2$ and every integer $k\ge\lfloor s/2\rfloor$ there is
+an exact deterministic conversion
+\[
+ \C_T^{\otimes k}\ \loc\ T^{\otimes(2k-s+2)}
+\]
+by local operations with at most $s$ rounds of simultaneous classical
+broadcasts.
+\end{theorem}
+
+\noindent
+For example, on ten parties five copies give two outputs.
+Each extra copy processed jointly adds two outputs.
+For $s=1$ no input is needed.
+
+Diao \cite[\S6, Theorem E.5]{diao} asked whether
+$(s-1)\lceil(s-1)/2\rceil$ copies for one output could be improved.
+The MathProofs note \cite[\S3, Eq.~(1)]{wires} already gives the count
+in Theorem~\ref{thm:main} for tensor restriction, where a product of
+linear maps need only give a nonzero multiple of the target. We use
+its subgroup decomposition and register change. Our contribution is
+to make every measurement outcome work and to erase the auxiliary
+registers without destroying interference.
+
+\paragraph{The cost for graph states.}
+Theorem~\ref{thm:main} holds in arbitrary local dimensions.
+How far can the cost fall for a target with one qubit per party?
+Section~\ref{sec:graphs} gives a construction for a typical graph
+using its known neighbourhoods. To see what a different stabilizer
+protocol could achieve, Section~\ref{sec:criterion} expresses optimal
+fidelity in terms of the rank of a binary matrix. This yields a lower
+bound against all such protocols in Section~\ref{sec:count}.
+The minimum for arbitrary LOCC remains open here.
+
+\input{labels}
+\input{selection}
+\input{conversion}
+\input{arithmetic}
+\input{graphs}
+\input{criterion}
+\input{counting}
+\input{references}
+\end{document}

@@ -1,0 +1,62 @@
+\newpage
+\section{Constructing the register change}\label{sec:arithmetic}
+We give a common polynomial formulation for all exponents. The lifting
+argument at two follows \cite[\S3]{wires}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:change}]
+Seek an invertible matrix $V$ such that, coefficientwise modulo $N$,
+\begin{equation}\label{eq:polynomial}
+ H(Vt)=Q(t)=\sum_{i=1}^d h_i t_i^2+\sum_{i<j}t_it_j,
+ \qquad h_1=\cdots=h_{d-2}=1.
+\end{equation}
+Its columns give the desired basis. For the last vector solve
+$V\trans Jv_{d+1}=\mathbf1$, where $J$ exchanges the entries of each
+pair. Both matrices are invertible. It suffices to solve
+\eqref{eq:polynomial} modulo each prime power dividing $N$ and
+combine the solutions by the Chinese remainder theorem.
+
+\smallskip\noindent\emph{Odd prime powers.}
+Take
+\[
+ 2Q(t)=\left(\sum_{i=1}^d t_i\right)^2+
+        \sum_{i=1}^{d-2}t_i^2+(-1)^k t_{d-1}^2 .
+\]
+The sum in parentheses can replace $t_d$. This diagonal form has
+zero or one negative square according to the parity of $k$.
+We may turn any two positive squares into two negative ones. Indeed,
+$u^2+v^2=-1$ is solvable modulo an odd prime because the squares
+and minus one minus the squares each occupy more than half the field.
+At least one coordinate is nonzero, so its derivative is a unit.
+Varying that coordinate lifts the solution one digit at a time.
+The columns $(u,v)$ and $(-v,u)$ give the required invertible change.
+Obtain $k$ positive and $k$ negative squares, then pair them via
+$a^2-b^2=2(a+b)((a-b)/2)$. This proves \eqref{eq:polynomial}.
+
+\smallskip\noindent\emph{Modulo two.}
+Choose $w\in\{d-2,d-1,d\}$ with $k-w$ congruent to $0$ or $1$
+modulo four. Such a choice exists among three consecutive integers.
+Set the first $w$ coefficients $h_i$ to one and the others to zero.
+The polar matrix $M=I+\mathbf1\mathbf1\trans$ squares to $I$, since
+$d$ is even. For a string of weight $r$, the cross terms contribute
+sign $(-1)^{\binom r2}=\mathrm{Re}((1-\ii)\ii^r)$. Factoring the
+sum over bits gives
+\[
+ \sum_{t\in\F^d}(-1)^{Q(t)}
+ =\mathrm{Re}\big((1-\ii)(1+\ii)^{d-w}(1-\ii)^w\big)=2^k .
+\]
+Thus more than half the vectors have value zero. Choose a nonzero such
+vector $u$, then a vector $v$ pairing to one with $u$. Add $u$ to $v$
+if necessary to make $Q(v)=0$. The plane they span has form $xy$,
+so contributes a factor two to the sign sum. Its orthogonal complement
+is nondegenerate with positive sign sum. Iteration splits $Q$ into $k$
+such planes. Equality of the quadratic functions gives coefficientwise
+equality by evaluation on basis vectors and their pairwise sums.
+
+\smallskip\noindent\emph{Lifting at two.}
+Fix these integer coefficients of $Q$. Given a solution modulo $2^b$,
+$b\ge1$, replace $V$ by $V(I+2^b A)$. The change in $H(Vt)$ divided
+by $2^b$ is $t\trans MAt$ modulo two. Every homogeneous quadratic error
+is represented by an upper triangular matrix. Since $M$ is invertible,
+choose $A$ to cancel the error and obtain the next digit.
+Invertibility persists at every step.
+\end{proof}

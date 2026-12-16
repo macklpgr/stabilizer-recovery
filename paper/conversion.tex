@@ -1,0 +1,75 @@
+\newpage
+\section{The deterministic protocol}\label{sec:conversion}
+Write $d=2k$ for $k\ge1$ and pair the coordinates of $(\Z/N\Z)^d$. Put
+\[
+ H(v)=\sum_{\ell=1}^k v_{2\ell-1}v_{2\ell},\qquad
+ [v,w]=H(v+w)-H(v)-H(w).
+\]
+The following register change supplies all cross terms at once.
+We prove it in Section~\ref{sec:arithmetic}.
+
+\begin{lemma}\label{lem:change}
+For $N\ge2$ there are a basis $v_1,\ldots,v_d$ of $(\Z/N\Z)^d$
+and one more vector $v_{d+1}$ satisfying
+\[
+ [v_i,v_j]=1\quad(i\ne j),\qquad H(v_i)=1\quad(1\le i\le d-2).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $s\ge3$]
+Put $p=d-s+2\ge1$ and choose $N\ge2$ divisible by the exponent of $G$.
+Start with the $d$ registers $U$ of $k$ copies of \eqref{eq:pair}.
+Append the uniform superposition over $a_s\in D_s$ locally at party
+$s$, with zeros elsewhere. Keeping $a_s$, change variables by solving
+\[
+ U=\sum_{i=1}^{d+1}v_i t_i,\qquad
+ (t_1,\ldots,t_{d+1})=(y_1,\ldots,y_{p-1},a_1,\ldots,a_s).
+\]
+Each party can subtract $v_{d+1}a_s$ in its coordinates and apply
+the inverse basis matrix. This is a permutation on the full local
+registers. For each $a_s$ it maps $D^d$ bijectively onto $D^d$.
+
+With $h_i=H(v_i)$, bilinearity and symmetry give the input phase
+\begin{equation}\label{eq:phase}
+ \prod_{\ell=1}^k B(U_{2\ell-1},U_{2\ell})
+ =\prod_i B(t_i,t_i)^{h_i}\prod_{i<j} B(t_i,t_j).
+\end{equation}
+Indeed the exponent on the pair $i,j$ is $[v_i,v_j]$.
+Perform the prefix and cell measurements of Lemma~\ref{lem:select}.
+For each outcome $z=\sum_i a_i$ ranges once over $D$, independently
+of the $y_j$. The outputs will be $y_1,\ldots,y_{p-1}$ and
+$x=z+\sum_j y_j$. The desired phase $q(x)\prod_j q(y_j)$ has exactly
+the cross terms in \eqref{eq:phase}, by \eqref{eq:polar}.
+
+For $t_i=a_r$, party $r$ computes the phase
+$q(a_r)B(a_r,a_r)^{-h_i}$ from $a_{rr}$ and the readings, and applies
+it diagonally. For $t_i=y_j$ we have $i\le p-1\le d-2$.
+Multiply by $q(y_j)^2/B(y_j,y_j)$, a character since numerator and
+denominator both have polarization $B^2$. This completes the phase.
+
+Erase the rows as in Lemma~\ref{lem:select}, then add the $y_j$ into
+$z$. For each fixed tuple of $y_j$ the last register runs once over
+$D$, so the common modulus after normalization is $|D|^{-p/2}$.
+Restore the original translation on every output. All outcomes give
+$T^{\otimes p}$ up to a global phase. The initial readings require one
+broadcast round, and only the $s-1$ rows with nonempty suffixes
+require further broadcasts.
+\end{proof}
+
+\begin{proof}[The bipartite case]
+The invertible substitution $(a,b,c)\mapsto(a+c,b+c,a+b+c)$
+gives $q(a+c)q(b+c)/q(a+b+c)=q(c)/B(a,b)$.
+Negating $b$ gives Diao's catalytic identity
+$T^{\otimes2}\otimes\overline T\simeq P_D\otimes T$
+\cite[Theorem 3.1]{diao}. For each positive integer $m$, the trace
+of the $m$th power of a reduced state multiplies under tensor product
+and is unchanged by conjugation. Cancel the positive factor from $T$.
+The power sums determine the nonzero Schmidt coefficients, so $P_D$
+and $T^{\otimes2}$ are locally unitarily equivalent for two parties.
+\end{proof}
+
+\noindent
+On any cut $\C_T$ therefore has the squared Schmidt rank of $T$.
+A pure branch acts by product maps and cannot increase rank.
+For nonproduct $T$ this makes the limiting rate of two in
+Theorem~\ref{thm:main} optimal.

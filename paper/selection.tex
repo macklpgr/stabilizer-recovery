@@ -1,0 +1,91 @@
+\newpage
+\section{Adding labels without leaving a record}\label{sec:erase}
+The protocol will need several labels whose sum ranges once over $D$.
+It will also need one party to know how to compute a phase on each
+whole label, using only its own coordinate. Here is the measurement
+that achieves both requirements.
+
+For a single label $a=(a_1,\ldots,a_s)$ and $1\le i\le s$ let
+\[
+ D_i=\{a\in D:a_1=\cdots=a_{i-1}=0\},\qquad
+ L_i=\pi_i(D_i)\le G_i,\qquad D_{s+1}=\{0\},
+\]
+where $\pi_i$ takes coordinate $i$. Choose representatives $R_i$ for
+$G_i/L_i$. Every element of $G_i$ is uniquely $r+\ell$ with
+$r\in R_i$, $\ell\in L_i$. Measuring just $\ell$ uses the projectors
+onto the spans of the cells $R_i+\ell$.
+
+\begin{lemma}\label{lem:select}
+Let $a_1,\ldots,a_{s-1}$ range over $D$ and $a_s$ over $D_s$,
+with all choices allowed. Denote coordinate $j$ of $a_i$ by $a_{ij}$.
+For each $i<s$, read $a_{ij}$ in the group basis for $j<i$ and
+measure its cell for $j>i$. Broadcast all readings.
+On every possible branch, $a_i$ is a function of its unmeasured
+coordinate $a_{ii}$, and $z=\sum_i a_i$ takes every value of $D$
+exactly once. The parties can replace the tuple coherently by $z$
+using LOCC, for arbitrary amplitudes on that branch.
+\end{lemma}
+
+\begin{proof}
+For $i<s$ a fixed prefix leaves a coset of $D_i$. Within it a fixed value of
+$a_{ii}$ leaves a coset of $D_{i+1}$. At $j=i+1,\ldots,s$, add
+an element of $D_j$ to move coordinate $j$ into the required cell.
+There is one such value modulo $L_j$ and we preserve earlier
+coordinates. Two solutions would differ first at some $j$ by a
+nonzero element of $L_j$, impossible within a cell. Write
+$a_i=\alpha_i(a_{ii})$ for the resulting function. This is immediate
+for $i=s$.
+
+Subtract one fixed lift of each prefix from its row. The possible
+rows are now transversals of $D_{i+1}$ in $D_i$, including $D_s$
+as the last transversal. Successively reducing modulo
+$D_2,\ldots,D_{s+1}$ expresses each element of $D$ uniquely as a sum
+of these rows. Restoring the lifts translates the sum within $D$.
+
+Process the rows in order $s,s-1,\ldots,1$. At step $i$, measure
+the entries $a_{ij}$ for $j>i$ in Fourier bases. With measurement bras
+$|G_j|^{-1/2}\sum_w\gamma_j(w)\langle w|$, the extra phase is
+\[
+ \prod_{j>i}\gamma_j\big(\alpha_i(a_{ii})_j\big).
+\]
+Party $i$ removes it using the readings and its own $a_{ii}$. Now
+replace $a_{ii}$ by $z_i$ by adding the still present entries
+$a_{hi}$ for $h<i$ and the public prefix entries for $h>i$.
+All these additions are local and reversible. At the end only $z$
+remains. Each Fourier transcript multiplies all coefficients by the
+same normalization, and distinct tuples stay orthogonal since they
+give distinct $z$. This also preserves entanglement with other registers.
+\end{proof}
+
+\noindent
+For three parties the order can be seen directly. Underlined entries
+are public. Each column belongs to one party.
+\[
+\begin{pmatrix}
+ a_{11}&a_{12}&a_{13}\\
+ \underline{a_{21}}&a_{22}&a_{23}\\
+ 0&0&a_{33}
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+ a_{11}&a_{12}&a_{13}\\
+ \underline{a_{21}}&a_{22}&a_{23}\\
+ 0&0&z_3
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+ a_{11}&a_{12}&a_{13}\\
+ \underline{a_{21}}&z_2&0\\
+ 0&0&z_3
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+ z_1&0&0\\
+ 0&z_2&0\\
+ 0&0&z_3
+\end{pmatrix}.
+\]
+Here a measured entry is reset to zero after use. The reverse order
+keeps each needed entry available until its last use. Related Fourier erasures occur in nonlinear quantum network
+coding \cite[\S4]{network}. The representatives here need no group
+complement.

@@ -1,0 +1,193 @@
+\newpage
+\section{Counting possible outputs on a random graph}\label{sec:count}
+The same matrix $A$ occurs in the input and the target. It is
+therefore important to count constraints on a \emph{single} random
+symmetric matrix. We prove a bound that also controls approximate
+preparation.
+
+\begin{theorem}\label{thm:tail}
+Let $A$ be drawn from $G(s,1/2)$ and let $t=\lceil\sqrt{s}\rceil\ge8$.
+Except with probability at most $s\,2^{-s/2}$, simultaneously for all
+$k\ge0$,
+\[
+ F_k(A)\le\min\{1,2^{-s+(4k^2+6k+4)t}\},
+ \qquad \cstab(A)>\sqrt{\frac{s}{4t}}-1 .
+\]
+In particular $k=o(s^{1/4})$ gives squared fidelity at most
+$2^{-s+o(s)}$, even with postselection.
+\end{theorem}
+
+\noindent
+For fixed squared fidelity $\delta\in(0,1]$, the first inequality requires
+$(4k^2+6k+4)t\ge s+\log_2\delta$. Thus even approximate preparation costs
+at least $(1/2-o(1))s^{1/4}$ copies. The proof counts tuples of output strings
+that can be lifted to the radical. Requiring a particular row span
+makes the degeneracy of the pairing manageable.
+
+\subsection{Many tuples if the projection is large}
+Fix $k$, spaces $E_i$ and forms $C_i$. For the moment let $t\ge1$
+be arbitrary. For $U\le V$, let $N_U(A)$ count ordered output tuples
+$(y^1,\ldots,y^t)\in(\F^s)^t$ admitting lifts
+$x^a\in\rad M_A$ with $\pi(x^a)=y^a$ whose rows
+\[
+ X_i=(x_i^1,\ldots,x_i^t),\qquad 1\le i\le s,
+\]
+span exactly $U^t$. Count each output tuple only once for each $U$,
+however many lifts it has. Weight a space of dimension $b$ by
+$w_b=2^{-bt(bt+1)/2}$. We claim
+\begin{equation}\label{eq:many}
+ \sum_{U\le V} w_{\dim U} N_U(A)\ \ge\
+ 2^{h_A t-d(d+1)t^2/2-1}.
+\end{equation}
+
+Choose a linear section $L:H_A\to\rad M_A$ of $\pi$ and start with
+$Y=H_A$. Let $U$ be the span of all $(Ly)_i$ for $y\in Y$ and all $i$.
+For each nonzero functional $f$ on $U$ consider
+\[
+ Y\longrightarrow\F^s,\qquad y\longmapsto
+       \big(f((Ly)_i)\big)_{i=1}^s .
+\]
+If any such map has rank at most $t\dim U$, restrict $Y$ to its kernel
+and recompute $U$. Its dimension drops by at least one since all
+remaining coordinates lie in $\ker f$. The total loss of dimension
+in $Y$ is at most $t(d(d+1)-b(b+1))/2$, where $b$ is the final
+dimension of $U$.
+
+Now take independent uniform $y^1,\ldots,y^t$ in $Y$ and put
+$x^a=Ly^a$. For a nonzero functional on $U^t$, condition on all but
+one sample corresponding to a nonzero component. Annihilating all
+rows requires a map of rank at least $t\dim U+1$ to take one specified
+value. The chance is at most $2^{-t\dim U-1}$. There are fewer than
+$2^{t\dim U}$ such functionals, so at least half of the tuples span
+as required. Their contribution to the sum is at least
+$w_b 2^{t\dim Y-1}$. Since $bt(bt+1)\le b(b+1)t^2$ this proves
+\eqref{eq:many}.
+
+\newpage
+\subsection{Removing degenerate directions}
+Fix $U$ and let $R$ be the radical of $[\cdot,\cdot]$ on $U$.
+Since $\pi(v)=[v,v]$, the output bit vanishes on $R$. This explains
+the choice of a direct power $U^t$. On a general subspace of $V^t$
+vanishing of the self-pairing would control only the sum of the
+$t$ output bits. Put $\bar U=U/R$ and define
+\[
+ W=E\cap U^s,\qquad F=E\cap R^s,\qquad
+ W_0=\{x\in W:C(x,F)=0\}.
+\]
+Every lift counted by $N_U$ belongs to $W_0$ since it is radical and
+the $A$-term vanishes on $W\times F$. The image $P$ of $W_0$ in
+$\bar U^s$ carries an induced form $\bar C$, because
+$C(W_0,W_0\cap F)=0$. The projection to output strings is also
+well defined on $P$. For fixed local data and $U$ these spaces are independent of $A$.
+
+The projected lifts $p^1,\ldots,p^t\in P$ have rows
+$P_i=(p_i^1,\ldots,p_i^t)$ spanning $\bar U^t$. Testing their radical
+equations against $W_0$ and summing gives the necessary conditions
+\begin{equation}\label{eq:random-test}
+ \sum_a \bar C(p^a,z^a)+
+       \sum_{i,j} A_{ij}\langle P_i,Z_j\rangle=0
+ \qquad ((z^1,\ldots,z^t)\in P^t),
+\end{equation}
+where $Z_j=(z_j^1,\ldots,z_j^t)$ and the pairing is the direct sum
+of the induced nondegenerate pairings on $\bar U$. Each projected
+tuple determines one output tuple. Thus counting projected tuples
+satisfying these conditions gives an upper bound for $N_U$.
+
+\subsection{How many independent edge constraints?}
+Fix a projected tuple whose rows span $\bar U^t$, and put $r=t\dim\bar U$. We claim the affine
+system \eqref{eq:random-test} has coefficient rank at least
+\[
+ t\dim P-r(r+1)/2
+\]
+in the independent bits $A_{ij}$ for $i<j$. The kernel of the map
+from tests in $P^t$ to coefficient vectors consists of those $Z$
+with $\langle P_i,Z_j\rangle=\langle P_j,Z_i\rangle$ for every $i,j$.
+A relation $\sum_i c_i P_i=0$ therefore implies
+\[
+ \left\langle P_j,\sum_i c_i Z_i\right\rangle
+   =\left\langle\sum_i c_i P_i,Z_j\right\rangle=0
+ \qquad\text{for all }j .
+\]
+The $P_j$ span and the pairing is nondegenerate, so
+$\sum_i c_i Z_i=0$. Thus $Z_i=S P_i$ for a unique linear operator
+$S$ on $\bar U^t$, and $\langle v,Sw\rangle$ is symmetric. Such
+operators form a space of dimension $r(r+1)/2$ by nondegeneracy.
+This proves the rank claim.
+
+There are at most $2^{t\dim P}$ such spanning tuples. Each satisfies
+the equations with probability at most $2^{-t\dim P+r(r+1)/2}$,
+including the possibility of inconsistency. Multiplication gives
+\begin{equation}\label{eq:expect}
+ \mathbb E N_U(A)\le 2^{r(r+1)/2}\le 1/w_{\dim U}.
+\end{equation}
+
+\newpage
+\subsection{Allowing the protocol to depend on the graph}
+There are at most $2^{d^2}$ choices of $U$, by listing $d$
+generators padded with zeros. Combining \eqref{eq:many}
+and \eqref{eq:expect} with Markov's inequality, for any threshold $m$
+and fixed local data we obtain
+\begin{equation}\label{eq:markov}
+ \Pr(h_A\ge m)
+ \le 2^{1+d^2+d(d+1)t^2/2-mt}.
+\end{equation}
+
+At one party let $a_d$ count the possible pairs of a subspace of
+$\F^d$ and a symmetric bilinear form on it. Then
+\[
+ a_0=1,\qquad a_d=(1+2^d)a_{d-1},\qquad
+ a_d=\prod_{j=1}^d(1+2^j)<2^{d(d+1)/2+1.3}.
+\]
+Indeed pairs supported in a fixed hyperplane give $a_{d-1}$ choices.
+Otherwise fix the intersection with the hyperplane, of dimension
+$b$, and the restricted form. A vector outside the hyperplane
+modulo the intersection gives $2^{d-1-b}$ possible extensions of the
+subspace. Its pairings with a basis of the intersection and with
+itself give $2^{b+1}$ extensions of the form. This proves the
+recursion. For the bound use
+$\prod_{j\ge1}(1+2^{-j})\le(135/64)e^{1/8}<(135/64)(8/7)<2^{1.3}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Set $t=\lceil\sqrt{s}\rceil$ and $m=(d(d+1)+2)t=(4k^2+6k+4)t$.
+If $m>s$ the event $h_k(A)\ge m$ is empty. Otherwise take a union
+bound in \eqref{eq:markov} over all $a_d^s$ local choices. Using
+$s\le t^2$, the base-two logarithm of the bound is at most
+\begin{align*}
+ 1+d^2+s\log_2 a_d+d(d+1)t^2/2-mt
+ &\le 1+d^2-0.7t^2 \le -s/2,
+\end{align*}
+since $m\le s$ implies $d^2\le t$ and $1+t\le0.2t^2$ for $t\ge8$.
+At most $s$ values of $k$ need consideration. Off this exceptional
+event $h_k(A)<(4k^2+6k+4)t\le 4(k+1)^2t$ simultaneously.
+Apply Theorem~\ref{thm:criterion}. Exact recovery requires $h_k(A)=s$,
+which gives the strict copy bound.
+\end{proof}
+
+\noindent
+This completes Theorem~\ref{thm:graph}. The gap between the fourth
+root and the square root remains for general stabilizer protocols.
+
+\paragraph{The case of no input.}
+At $k=0$ each $E_i$ is zero or $\F$. On the set $S$ of sites with
+$E_i=\F$, the projection is the identity and $M_A=A[S]+D$ for a
+diagonal matrix $D$. Thus $h_0(A)$ is the largest nullity over $S,D$,
+the known formula for the nearest stabilizer product state
+\cite[Lemma 9]{grier}. Tripodo \cite[Corollary 15]{tripodo} obtains
+two-point concentration for this case. With code copies, the same
+random edges enter all input pairs and the output. Only the
+\emph{projected} radical controls fidelity.
+
+\paragraph{A bound with additional resources.}
+Consider separately $m$ extra qubits in any joint state $\sigma$
+independent of the inputs, possibly shared among the parties.
+Keep the operations unchanged. If an event has probability $p$ and
+conditional squared fidelity $F$, then
+\[
+ pF\le 2^m F_k(A).
+\]
+Indeed $\sigma\le 2^m(I/2^m)$ in positive operator order. Apply the
+successful completely positive map and test against the target
+projector. The maximally mixed replacement is a product of free local
+mixtures, so its unnormalized overlap is at most $F_k(A)$.
+Thus for typical graphs, $k=o(s^{1/4})$ and $pF=2^{-o(s)}$ require
+$m\ge s-o(s)$.

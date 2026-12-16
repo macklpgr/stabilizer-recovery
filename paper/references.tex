@@ -1,0 +1,73 @@
+\newpage
+\appendix
+\section{A subgroup without an additive choice of lifts}\label{sec:example}
+For an example of the protocol in Section~\ref{sec:conversion}, take
+\begin{align*}
+ G&=(\Z/2)\times(\Z/4)\times(\Z/4)\times(\Z/2),\\
+ D&=\{(b,u,v,w)\in G:b\equiv u\equiv v\pmod2\},\\
+ q(b,u,v,w)&=\exp\left(\frac{2\pi\ii}{8}(4bw+u^2+2uv+2v)\right).
+\end{align*}
+The expression for $q$ is well defined modulo the local orders.
+It has bicharacter polarization by expansion. Such a phase on $D$
+does give a stabilizer state. For each $a\in D$, the Paulis with
+scalar $q(a)$ and characters extending $B(a,\cdot)$ fix the state
+by \eqref{eq:polar}. These operators form a group of size $|G|$,
+so its fixed space has dimension one by the trace calculation in
+Section~\ref{sec:labels}.
+
+The successive groups $L_i$ are $\Z/2,\{0,2\},\{0,2\},\Z/2$.
+Choose representatives $0,1$ for the middle two quotients and $0$
+for the others. For zero prefixes and the unshifted cells in
+Lemma~\ref{lem:select}, the rows summing to $z=(b,u,v,w)$ are
+\[
+ (b,b,b,0),\quad (0,u-b,0,0),\quad (0,0,v-b,0),\quad (0,0,0,w).
+\]
+The lift of $b$ to $\Z/4$ cannot be additive, since every odd
+residue has order four. Party three adds the first row's third entry
+to $v-b$ while that entry is still present. When the first row is
+finally erased, the Fourier reading at party three contributes the
+phase $\gamma(b)$ with $b$ lifted to zero or one. Party one can
+invert that phase by a lookup on its remaining bit.
+
+Two code copies give two outputs. The accompanying program checks
+all $256$ output amplitudes on each of the $512$ initial measurement
+branches.
+
+\begin{thebibliography}{9}
+\linespread{1.0}\fontsize{9.5}{11}\selectfont\raggedright\setlength{\itemsep}{.18em}
+\bibitem{walk}
+R.~Ascoli, B.~Frederickson, S.~Frederickson, C.~McFarland and L.~Post,
+\emph{Almost all graphs are vertex-minor universal},
+\href{https://arxiv.org/abs/2602.09049v2}{arXiv:2602.09049v2} (2026).
+\bibitem{clique}
+M.~Cautr\`es, N.~Claudet, M.~Mhalla, S.~Perdrix, V.~Savin and S.~Thomass\'e,
+\emph{Vertex-minor universal graphs for generating entangled quantum
+subsystems}, \href{https://arxiv.org/abs/2402.06260v3}{arXiv:2402.06260v3} (2024).
+\bibitem{dehaene}
+J.~Dehaene and B.~De Moor, \emph{The Clifford group, stabilizer states,
+and linear and quadratic operations over GF(2)},
+\href{https://arxiv.org/abs/quant-ph/0304125}{arXiv:quant-ph/0304125} (2003).
+\bibitem{diao}
+ZiBo Diao, \emph{The Tensor Spectrum of Stabilizer States and the Failure of
+Cancellation}, \href{https://hexagonmath.org/2612.01744v1}{Hexagon 2612.01744v1} (2026).
+\bibitem{grier}
+D.~Grier, H.~Pashayan and L.~Schaeffer, \emph{Complexity and Applications of
+Nearest Stabilizer Product State Problems},
+\href{https://arxiv.org/abs/2610.02037}{arXiv:2610.02037} (2026).
+\bibitem{network}
+H.~Kobayashi, F.~Le Gall, H.~Nishimura and M.~Roetteler,
+\emph{Constructing Quantum Network Coding Schemes from Classical Nonlinear Protocols},
+\href{https://arxiv.org/abs/1012.4583}{arXiv:1012.4583} (2010).
+\bibitem{purify}
+C.~Kruszynska, A.~Miyake, H.~J.~Briegel and W.~D\"ur,
+\emph{Entanglement purification protocols for all graph states},
+\href{https://arxiv.org/abs/quant-ph/0606090v2}{arXiv:quant-ph/0606090v2} (2006).
+\bibitem{tripodo}
+J.~Tripodo, \emph{Two-point concentration for edgeless vertex-minors of random graphs},
+\href{https://hexagonmath.org/2612.00113v1}{Hexagon 2612.00113v1} (2026).
+\bibitem{wires}
+MathProofs Shielded Contributor,
+\href{https://github.com/Dugongue/MathProofs/blob/e8ce7f9139f9bd78e757ae48934056ee61180365/ExactConversion/Wires.md}{\emph{Recovering a stabilizer state from its label code}},
+Dugongue/MathProofs, \textsf{ExactConversion/Wires.md}, commit
+\textsf{e8ce7f9} (14 December 2026).
+\end{thebibliography}

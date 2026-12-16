@@ -1,0 +1,61 @@
+\newpage
+\section{What the code retains}\label{sec:labels}
+A pure stabilizer state spans the common fixed space of a group of
+Pauli operators. Removing scalar phases is injective on this group,
+since only the identity scalar fixes the state. There are only $|G|^2$ labels, so the group is finite. Averaging its elements gives the rank-one projector onto $T$.
+Every nonidentity element has trace zero, by translation or character
+orthogonality. Taking traces gives $|L_T|=|G|$.
+
+Let $D$ be the projection of $L_T$ onto the shifts. We recall the
+normal form in \cite[Lemma 2.2 and Eq.~(3.1)]{diao}. For a subgroup
+$D\le G$, every character on $D$ extends to $G$. Indeed, to adjoin
+$g$, let $m>0$ be least with $mg\in D$ and choose an $m$th root of
+the character value at $mg$ as the value at $g$. This gives a
+well-defined extension to $D+\langle g\rangle$. Iterate. In particular,
+any character on $D$ can be applied as a product of local phases,
+and the annihilator $D^\perp$ has size $|G|/|D|$.
+
+Commutators of Paulis are scalars, hence trivial for stabilizers.
+The diagonal labels therefore annihilate $D$. There are $|G|/|D|$
+of them, so they give all of $D^\perp$. Two basis labels in the
+support of $T$ agree under every character in $D^\perp$, hence
+differ by an element of $D$. The stabilizer shifts fill this coset
+with equal moduli. Translate locally to $D$ and choose a global phase.
+These changes preserve the labels. We now have
+\begin{equation}\label{eq:q}
+ T=\frac1{\sqrt{|D|}}\sum_{a\in D} q(a)\ket a,
+ \qquad q(0)=1,\qquad |q(a)|=1 .
+\end{equation}
+A stabilizer above $a$ gives $q(a+b)=\lambda\chi(b)q(b)$.
+At $b=0$ this says $\lambda=q(a)$. Thus
+\begin{equation}\label{eq:polar}
+ q(a+b)=q(a)q(b)B(a,b),\qquad B(a,b)=\chi(b).
+\end{equation}
+The ratio on the left after dividing by $q(a)q(b)$ is symmetric.
+It is a character in $b$, hence also in $a$. We call the resulting
+symmetric bicharacter $B$ the polarization of $q$.
+
+\paragraph{Two independent labels per copy.}
+All extensions of $B(u,\cdot)$ occur above $u\in D$, since they
+differ by elements of $D^\perp$. On each character register apply
+the local factor of the Fourier transform
+$\ket{\chi}\mapsto |G|^{-1/2}\sum_v\chi(v)\ket v$.
+The sum over extensions vanishes off $D$ and equals
+$|D^\perp|B(u,v)$ on $D$. The resource becomes
+\begin{equation}\label{eq:pair}
+ P_D=\frac1{|D|}\sum_{u,v\in D} B(u,v)\ket{u,v}.
+\end{equation}
+Here independence refers to the uniform basis probabilities, even
+when the phase couples the two registers.
+
+\paragraph{Odd order.}
+If $|D|$ is odd, one copy already supplies $T$ and its complex
+conjugate by local unitaries, as in \cite[\S3]{wires}.
+Choose $h$ with $2h\equiv1\bmod |D|$. Change variables in
+\eqref{eq:pair} by $u=x+y$, $v=h(x-y)$. This is a permutation
+on each pair of local projections of $D$, extended by the identity
+on the rest of the local basis. Its inverse is $x=hu+v$, $y=hu-v$.
+The phase becomes $f(x)\overline{f(y)}$ with $f(x)=B(x,x)^h$.
+Since $f$ has polarization $B$, the quotient $q/f$ is a character.
+Apply this character to the first register and its conjugate to the
+second, then restore the support shifts.
