@@ -2,7 +2,7 @@
 
 Mack Grenfell · 16 December 2026
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol checks](verification/verify.py) · [Fidelity checks](verification/branch.py)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol checks](verification/verify.py) · [Fidelity checks](verification/branch.py) · [Citation](#citation)
 
 **Status.** This preprint is unrefereed and primarily AI-generated. AI systems developed the arguments, wrote the text and programs, and checked drafts. The finite computations illustrate the proofs. They do not certify the general theorems.
 
@@ -59,3 +59,15 @@ pdflatex -halt-on-error main.tex
 pdflatex -halt-on-error main.tex
 pdflatex -halt-on-error main.tex
 ```
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Deterministic recovery of a stabilizer state from its label code*. Preprint, 2026. [hexagon:2612.03109v1](https://hexagonmath.org/2612.03109v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/stabilizer-recovery/releases/tag/v1) · [Source and checks at `4bcc544adf0d`](https://github.com/macklpgr/stabilizer-recovery/tree/4bcc544adf0d2e156c6d1839f98064f6fc76348b) · [Original release PDF](https://github.com/macklpgr/stabilizer-recovery/releases/download/v1/stabilizer-recovery.pdf)
+
+SHA-256 of the release PDF
+
+`92f5a41f2881cead16c72a88902104822fe98aa895d32688968a904d0ccd4fdc`

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for Deterministic recovery of a stabilizer state from its label code"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v1"
+date-released: "2026-12-16"
+commit: "4bcc544adf0d2e156c6d1839f98064f6fc76348b"
+url: "https://github.com/macklpgr/stabilizer-recovery/releases/tag/v1"
+preferred-citation:
+  type: generic
+  title: "Deterministic recovery of a stabilizer state from its label code"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-17"
+  version: "v1"
+  url: "https://hexagonmath.org/2612.03109v1"
+  notes: "Preprint, hexagon:2612.03109v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
