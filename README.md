@@ -4,6 +4,8 @@ Mack Grenfell · 16 December 2026
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol checks](verification/verify.py) · [Fidelity checks](verification/branch.py) · [Citation](#citation)
 
+> **Review correction · 19 December 2026.** Mack Grenfell did not personally check the mathematical arguments in this paper. The human checking reported on Hexagon for [2612.03109v1](https://hexagonmath.org/2612.03109v1) was entered in error.
+
 **Status.** This preprint is unrefereed and primarily AI-generated. AI systems developed the arguments, wrote the text and programs, and checked drafts. The finite computations illustrate the proofs. They do not certify the general theorems.
 
 ## Results and scope
